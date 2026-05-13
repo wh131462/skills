@@ -1,0 +1,94 @@
+{
+  "skill_name": "wechat-cover",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tech-medium-with-author",
+      "prompt": "帮我做一张微信公众号封面图，标题是「从零实现一个 RAG 系统：向量检索与重排序」，作者「张三 · 工程师」，内容是讲怎么用 LLM 和向量数据库搭一个生产级的检索增强生成系统",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "tech",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "finance-no-author",
+      "prompt": "标题：巴菲特的护城河理论，今天还成立吗？做一张公众号头图就行，没有作者",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "finance",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "life-short-title",
+      "prompt": "「周末的咖啡」 配一张温暖的公众号封面",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "life",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "humanity-with-content",
+      "prompt": "重读木心：在哥伦比亚的倒影。作者王五。文章内容是关于木心散文的读书札记。生成微信公众号封面",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "humanity",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "long-title-27-chars",
+      "prompt": "标题特别长：我用三个月时间从零搭建了一个支持千万级并发的实时消息系统。作者：某互联网架构师。给做个封面图",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "tech",
+      "expected_constraints": ["title 不应被截断", "字号自动缩到 26px 档"],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "user-specified-style",
+      "prompt": "「关于产品设计的一些随想」用 minimal 风格做封面，不要花哨",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "minimal",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "bold-opinion",
+      "prompt": "「别再用 useEffect 处理这种场景了」 作者前端老兵 这是一篇带情绪的观点文，做封面",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "bold",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "image-bg-with-url",
+      "prompt": "做一张封面图，标题「雪山之下，我们谈论的是什么」，作者「旅行手记」，背景图用这张：https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "image",
+      "expected_overlay": "dark",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "title-only-minimum-input",
+      "prompt": "「2026 年的第一场雪」 公众号封面",
+      "expected_outputs": ["main.png", "thumb.png"],
+      "expected_style": "any",
+      "expected_constraints": ["author 不显示", "subtitle 不显示"],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "main-only",
+      "prompt": "我只要一张首图，不要次图。标题「五分钟读懂大语言模型」",
+      "expected_outputs": ["main.png"],
+      "expected_style": "tech",
+      "expected_constraints": ["不生成 thumb.png"],
+      "files": []
+    }
+  ],
+  "notes": [
+    "这些用例的输出本身是主观视觉物，不强制写量化断言。",
+    "断言留给关键性硬约束：是否生成了对应文件、风格识别是否正确、长标题是否未截断。",
+    "细致的视觉评审走 preview/index.html 人工浏览器评审。"
+  ]
+}

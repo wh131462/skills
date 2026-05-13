@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{TITLE}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@500;700;800&family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&display=swap');
+
+  :root {
+    --bg-primary: #fafafa;
+    --bg-accent: #fafafa;
+    --text-primary: #0a0a0a;
+    --text-subtitle: #737373;
+    --text-author: #525252;
+    --accent: #0a0a0a;
+    --accent-2: #525252;
+    --accent-3: #a3a3a3;
+    --title-grad-from: #0a0a0a;
+    --title-grad-to: #525252;
+    --title-shadow: none;
+    --title-stroke: none;
+    --font-title: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --font-body: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --decor-opacity: 1;
+  }
+
+  /* ===== tech：赛博霓虹 ===== */
+  [data-style="tech"] {
+    --bg-primary: #050816;
+    --bg-accent:
+      radial-gradient(ellipse at 15% 20%, rgba(168, 85, 247, 0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 80%, rgba(6, 182, 212, 0.4) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, #0a0e27 0%, #050816 90%);
+    --text-primary: #ffffff;
+    --text-subtitle: #94a3b8;
+    --text-author: #cbd5e1;
+    --accent: #06b6d4;
+    --accent-2: #a855f7;
+    --accent-3: #f472b6;
+    --title-grad-from: #06b6d4;
+    --title-grad-to: #a855f7;
+    --title-shadow: 0 0 28px rgba(168, 85, 247, 0.45), 0 0 60px rgba(6, 182, 212, 0.25);
+    --font-title: 'JetBrains Mono', 'Noto Sans SC', monospace;
+    --font-body: 'Noto Sans SC', sans-serif;
+  }
+
+  /* ===== finance：金融老钱 ===== */
+  [data-style="finance"] {
+    --bg-primary: #0a1628;
+    --bg-accent:
+      radial-gradient(ellipse at 90% 10%, rgba(212, 175, 55, 0.18) 0%, transparent 50%),
+      linear-gradient(135deg, #0a1628 0%, #1a2f4d 100%);
+    --text-primary: #f5e6c8;
+    --text-subtitle: #b8a878;
+    --text-author: #d4c490;
+    --accent: #d4af37;
+    --accent-2: #f5e6c8;
+    --accent-3: #8b6f1c;
+    --title-grad-from: #f5e6c8;
+    --title-grad-to: #d4af37;
+    --title-shadow: 0 2px 12px rgba(212, 175, 55, 0.25);
+    --font-title: 'Noto Serif SC', 'Songti SC', serif;
+    --font-body: 'Noto Serif SC', serif;
+  }
+
+  /* ===== life：暖阳柔和 ===== */
+  [data-style="life"] {
+    --bg-primary: #ffe8d6;
+    --bg-accent:
+      radial-gradient(ellipse at 80% 30%, rgba(244, 162, 97, 0.55) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(231, 111, 81, 0.3) 0%, transparent 55%),
+      linear-gradient(135deg, #fff5e6 0%, #ffe0c2 60%, #f4b88a 100%);
+    --text-primary: #3a1f0e;
+    --text-subtitle: #8b5a3c;
+    --text-author: #6b3e2a;
+    --accent: #e76f51;
+    --accent-2: #f4a261;
+    --accent-3: #d97757;
+    --title-grad-from: #4a2c1a;
+    --title-grad-to: #d04a2a;
+    --title-shadow: 0 2px 0 rgba(255,255,255,0.4);
+    --font-title: 'ZCOOL QingKe HuangYou', 'Noto Sans SC', sans-serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+  }
+
+  /* ===== humanity：墨色书卷 ===== */
+  [data-style="humanity"] {
+    --bg-primary: #f5f0e1;
+    --bg-accent:
+      radial-gradient(ellipse at 100% 0%, rgba(139, 44, 29, 0.06) 0%, transparent 50%),
+      linear-gradient(180deg, #faf6e8 0%, #ede4cf 100%);
+    --text-primary: #1a1408;
+    --text-subtitle: #6b5d4a;
+    --text-author: #4a3f30;
+    --accent: #8b2c1d;
+    --accent-2: #1a1408;
+    --accent-3: #c4a875;
+    --title-grad-from: #1a1408;
+    --title-grad-to: #4a3a20;
+    --title-shadow: none;
+    --font-title: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+    --font-body: 'Noto Serif SC', serif;
+  }
+
+  /* ===== minimal：极简留白（底色避开纯白，避免在微信灰底信息流里失去边界） ===== */
+  [data-style="minimal"] {
+    --bg-primary: #f2f1ed;
+    --bg-accent: linear-gradient(135deg, #f5f4f0 0%, #e8e6df 100%);
+    --text-primary: #0a0a0a;
+    --text-subtitle: #525252;
+    --text-author: #404040;
+    --accent: #0a0a0a;
+    --accent-2: #525252;
+    --accent-3: #a3a3a3;
+    --title-grad-from: #0a0a0a;
+    --title-grad-to: #404040;
+    --title-shadow: none;
+    --font-title: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --font-body: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  }
+
+  /* ===== bold：高饱和态度（浅米底色，避开纯白在微信灰底信息流里的边界失焦） ===== */
+  [data-style="bold"] {
+    --bg-primary: #f2f1ed;
+    --bg-accent: linear-gradient(135deg, #f5f4f0 0%, #e8e6df 100%);
+    --text-primary: #0a0a0a;
+    --text-subtitle: #525252;
+    --text-author: #404040;
+    --accent: #ef4444;
+    --accent-2: #0a0a0a;
+    --accent-3: #fbbf24;
+    --title-grad-from: #0a0a0a;
+    --title-grad-to: #1d1d1d;
+    --title-shadow: none;
+    --font-title: 'Noto Sans SC', sans-serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+  }
+
+  /* ===== image：用户自定义背景图 ===== */
+  [data-style="image"] {
+    --bg-primary: #000000;
+    --text-primary: #ffffff;
+    --text-subtitle: rgba(255, 255, 255, 0.82);
+    --text-author: rgba(255, 255, 255, 0.92);
+    --accent: #ffffff;
+    --accent-2: #ffffff;
+    --accent-3: rgba(255,255,255,0.4);
+    --title-grad-from: #ffffff;
+    --title-grad-to: #e5e5e5;
+    --title-shadow: 0 2px 24px rgba(0,0,0,0.55);
+    --font-title: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --font-body: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  }
+  [data-style="image"][data-overlay="light"] {
+    --text-primary: #0a0a0a;
+    --text-subtitle: rgba(0, 0, 0, 0.72);
+    --text-author: rgba(0, 0, 0, 0.88);
+    --accent: #0a0a0a;
+    --accent-2: #0a0a0a;
+    --accent-3: rgba(0,0,0,0.3);
+    --title-grad-from: #0a0a0a;
+    --title-grad-to: #404040;
+    --title-shadow: 0 1px 4px rgba(255,255,255,0.5);
+  }
+
+  /* ===== 布局 ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 900px; height: 383px; overflow: hidden; }
+
+  body {
+    background: var(--bg-primary);
+    background-image: var(--bg-accent);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 56px 80px;
+  }
+
+  .content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* 调试：383x383 中心安全区辅助线（默认隐藏，preview --safe 时打开） */
+  .safe-area-debug {
+    position: absolute;
+    top: 0; left: 258px;
+    width: 383px; height: 383px;
+    border: 1px dashed rgba(255, 0, 0, 0.5);
+    pointer-events: none;
+    z-index: 99;
+    display: none;
+  }
+  body.debug-safe .safe-area-debug { display: block; }
+
+  /* 标题上方的小色块/标签 */
+  .accent-bar {
+    position: relative;
+    width: 56px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .accent-bar::after {
+    content: '';
+    position: absolute;
+    left: 64px; top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 8px;
+    background: var(--accent-2);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  /* ===== 标题：渐变填充 + 多层阴影 ===== */
+  .title {
+    font-family: var(--font-title);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: 0.5px;
+    overflow-wrap: break-word;
+    background: linear-gradient(135deg, var(--title-grad-from) 0%, var(--title-grad-to) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(var(--title-shadow));
+    /* 渐变文字 + drop-shadow 比 text-shadow 在透明字下表现更好 */
+  }
+  .title.len-s  { font-size: 60px; }
+  .title.len-m  { font-size: 50px; }
+  .title.len-l  { font-size: 42px; }
+  .title.len-xl { font-size: 36px; line-height: 1.24; }
+  .title.len-2l { font-size: 30px; line-height: 1.3; }
+  .title.len-3l { font-size: 26px; line-height: 1.35; }
+
+  /* 不需要渐变的风格回退到纯色 */
+  [data-style="humanity"] .title,
+  [data-style="image"] .title {
+    background: none;
+    -webkit-text-fill-color: var(--text-primary);
+    color: var(--text-primary);
+    filter: none;
+    text-shadow: var(--title-shadow);
+  }
+
+  /* bold 风格：黑色粗字 + 左侧红色色条点缀 */
+  [data-style="bold"] .title {
+    filter: none;
+    text-shadow: var(--title-shadow);
+    background: none;
+    -webkit-text-fill-color: var(--text-primary);
+    color: var(--text-primary);
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+  [data-style="bold"] .title.len-s  { font-size: 78px; }
+  [data-style="bold"] .title.len-m  { font-size: 64px; }
+  [data-style="bold"] .title.len-l  { font-size: 52px; }
+  [data-style="bold"] .title.len-xl { font-size: 44px; }
+  [data-style="bold"] .title.len-2l { font-size: 36px; }
+  [data-style="bold"] .title.len-3l { font-size: 30px; }
+
+  /* image 风格保持白/黑实心字（透明字配蒙版会糊） */
+  [data-style="image"] .title { font-weight: 900; }
+
+  /* ===== 副标题 ===== */
+  .subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-subtitle);
+    line-height: 1.5;
+    max-width: 600px;
+    position: relative;
+    padding-left: 16px;
+  }
+  .subtitle::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px;
+    width: 3px; height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  /* ===== 作者：右下角双线分隔 ===== */
+  .author {
+    position: absolute;
+    bottom: 36px;
+    right: 80px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-author);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.8px;
+  }
+  .author::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--text-author);
+    opacity: 0.55;
+  }
+
+  /* ===== 装饰层（每个风格独立） ===== */
+  .decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .decor-svg { position: absolute; pointer-events: none; }
+
+  /* tech：网格点缀，右下角等宽小字标识 */
+  [data-style="tech"] .decor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at 80% 50%, black 0%, transparent 65%);
+    -webkit-mask-image: radial-gradient(ellipse at 80% 50%, black 0%, transparent 65%);
+  }
+  [data-style="tech"] .decor::after {
+    content: '// index';
+    position: absolute;
+    left: 80px;
+    bottom: 38px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--accent);
+    opacity: 0.55;
+  }
+
+  /* finance：保留干净，accent-bar 已经起到视觉引导作用 */
+
+  /* life：圆形光斑 + 散落小点 */
+  [data-style="life"] .decor::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: -120px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255, 200, 130, 0.7) 0%, transparent 65%);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+  [data-style="life"] .decor::after {
+    content: '';
+    position: absolute;
+    left: 60%; bottom: 20%;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow:
+      40px -30px 0 -2px var(--accent-2),
+      80px 20px 0 -4px var(--accent),
+      -30px 50px 0 -3px var(--accent-2),
+      120px -10px 0 -5px var(--accent);
+    opacity: 0.55;
+  }
+
+  /* humanity：内边框 + 朱文印（上移避开下 1/3 被遮挡区） */
+  [data-style="humanity"] .decor::before {
+    content: '';
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(139, 44, 29, 0.18);
+  }
+  [data-style="humanity"] .decor::after {
+    content: attr(data-seal);
+    position: absolute;
+    right: 80px;
+    bottom: 56px;
+    width: 76px;
+    height: 76px;
+    background: var(--accent);
+    color: #f5f0e1;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 30px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(139, 44, 29, 0.3);
+    transform: rotate(-3deg);
+  }
+
+  /* minimal：右下旋转方框，顶部交给 accent-bar */
+  [data-style="minimal"] .decor::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: 56px;
+    width: 80px; height: 80px;
+    border: 2px solid var(--accent);
+    transform: rotate(45deg);
+    opacity: 0.4;
+  }
+
+  /* bold：左侧粗色条做品牌标记，顶部交给 accent-bar */
+  [data-style="bold"] .decor::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 8px; height: 100%;
+    background: var(--accent);
+  }
+
+  /* image：背景图层 */
+  [data-style="image"] { background-image: none; }
+  [data-style="image"] .bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+  }
+  [data-style="image"][data-overlay="dark"] .bg-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.15) 100%);
+    z-index: 1;
+  }
+  [data-style="image"][data-overlay="light"] .bg-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.05) 100%);
+    z-index: 1;
+  }
+  [data-style="image"][data-overlay="full"] .bg-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1;
+  }
+</style>
+</head>
+<body data-style="{{STYLE}}" data-overlay="{{OVERLAY}}">
+  {{BG_IMAGE_BLOCK}}
+  <div class="decor" data-seal="{{SEAL}}"></div>
+
+  <div class="content">
+    <div class="accent-bar"></div>
+    <div class="title {{TITLE_CLASS}}">{{TITLE}}</div>
+    {{SUBTITLE_BLOCK}}
+  </div>
+
+  {{AUTHOR_BLOCK}}
+
+  <div class="safe-area-debug"></div>
+</body>
+</html>
